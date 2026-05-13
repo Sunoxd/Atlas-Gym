@@ -1,0 +1,6 @@
+@echo off
+echo Iniciando servidor Flask...
+start "" python app.py
+timeout /t 5 > nul
+echo Abriendo aplicación Nativefier...
+start "" "C:\Users\migue\Desktop\Atlas Gym-win32-x64\Atlas Gym.exe"

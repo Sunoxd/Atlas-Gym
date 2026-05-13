@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="container px-4 py-5 px-md-5 text-center text-lg-start">
+    <div class="row gx-lg-5 align-items-center mb-5">
+        <div class="col-lg-6 mx-auto mb-5 mb-lg-0 position-relative">
+            <div class="card bg-glass">
+                <div class="card-body px-4 py-5 px-md-5">
+                    <h2 class="mb-4 text-center">Confirmar Eliminación</h2>
+                    <div class="alert alert-danger">
+                        <p class="fs-5">
+                            ¿Estás seguro de que deseas eliminar al usuario <strong>{{ user.username }}</strong>?
+                        </p>
+                        <p>Esta acción no se puede deshacer y eliminará todos los datos asociados al usuario.</p>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('admin_users') }}" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i> Cancelar
+                        </a>
+                        <form action="{{ url_for('admin_user_delete', user_id=user.id) }}" method="POST">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash me-2"></i> Confirmar Eliminación
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

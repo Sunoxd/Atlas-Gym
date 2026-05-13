@@ -1,0 +1,67 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="container px-4 py-5 px-md-5 text-center text-lg-start">
+    <div class="row gx-lg-5 align-items-center mb-5">
+        <div class="col-lg-12 mb-5 mb-lg-0 position-relative">
+            <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
+            <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+
+            <div class="card bg-glass">
+                <div class="card-body px-4 py-5 px-md-5">
+                    <h1 class="mb-4">Editar Usuario</h1>
+                    
+                    <form action="{{ url_for('admin_user_edit', user_id=user.id) }}" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="form-outline">
+                                    <label class="form-label" for="username">Nombre de usuario</label>
+                                    <input type="text" id="username" name="username" class="form-control" value="{{ user.username }}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="form-outline">
+                                    <label class="form-label" for="email">Correo electrónico</label>
+                                    <input type="email" id="email" name="email" class="form-control" value="{{ user.email }}" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="form-outline">
+                                    <label class="form-label" for="password">Nueva contraseña (dejar en blanco para mantener)</label>
+                                    <input type="password" id="password" name="password" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="form-outline">
+                                    <label class="form-label" for="role">Rol</label>
+                                    <select class="form-control" id="role" name="role" required>
+                                        <option value="cliente" {% if user.role == 'cliente' %}selected{% endif %}>Cliente</option>
+                                        <option value="recepcionista" {% if user.role == 'recepcionista' %}selected{% endif %}>Recepcionista</option>
+                                        <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Administrador</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <a href="{{ url_for('admin_users') }}" class="btn btn-secondary w-100">
+                                    <i class="fas fa-arrow-left me-2"></i> Cancelar
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-save me-2"></i> Guardar Cambios
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+<!-- templates/generate_routine.html -->
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="container-fluid px-4 py-5 px-md-5">
+    <div class="app-page-header d-flex align-items-center">
+        <div>
+            <h2 class="mb-0">
+                Generar Rutina Personalizada
+                <span class="badge ms-2" style="background: rgba(42,92,255,0.18); color: var(--primary);">IA</span>
+            </h2>
+            <p class="text-muted mt-2 mb-0">Nuestra IA creará una rutina adaptada a tus necesidades y condiciones de salud.</p>
+        </div>
+        <div class="ms-auto">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">
+                <i class="fas fa-arrow-left me-2"></i>Volver al panel
+            </a>
+        </div>
+    </div>
+    
+    <div class="card bg-glass" style="border-radius:16px;">
+        <div class="card-body p-4">
+            <form action="{{ url_for('generate_routine') }}" method="POST" id="routineForm">
+                <h4><i class="fas fa-dumbbell me-2" style="color: #2a5cff;"></i>Selecciona el tipo de rutina</h4>
+                
+                <div class="row g-3 mb-4 mt-2">
+                    <div class="col-md-3">
+                        <div class="card routine-type-card text-center p-3" onclick="selectRoutineType(event, 'Pérdida de peso')">
+                            <i class="fas fa-weight fa-2x mb-2" style="color: #2a5cff;"></i>
+                            <h6>Pérdida de peso</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card routine-type-card text-center p-3" onclick="selectRoutineType(event, 'Ganancia muscular')">
+                            <i class="fas fa-dumbbell fa-2x mb-2" style="color: #2a5cff;"></i>
+                            <h6>Ganancia muscular</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card routine-type-card text-center p-3" onclick="selectRoutineType(event, 'Resistencia')">
+                            <i class="fas fa-running fa-2x mb-2" style="color: #2a5cff;"></i>
+                            <h6>Resistencia</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card routine-type-card text-center p-3" onclick="selectRoutineType(event, 'Rehabilitación')">
+                            <i class="fas fa-heartbeat fa-2x mb-2" style="color: #2a5cff;"></i>
+                            <h6>Rehabilitación</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card routine-type-card text-center p-3" onclick="selectRoutineType(event, 'Principiante')">
+                            <i class="fas fa-seedling fa-2x mb-2" style="color: #2a5cff;"></i>
+                            <h6>Principiante</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card routine-type-card text-center p-3" onclick="selectRoutineType(event, 'Intermedio')">
+                            <i class="fas fa-star-half-alt fa-2x mb-2" style="color: #2a5cff;"></i>
+                            <h6>Intermedio</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card routine-type-card text-center p-3" onclick="selectRoutineType(event, 'Avanzado')">
+                            <i class="fas fa-star fa-2x mb-2" style="color: #2a5cff;"></i>
+                            <h6>Avanzado</h6>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="hidden" name="routine_type" id="selectedRoutineType" required>
+                
+                <div class="form-group mb-4">
+                    <h4><i class="fas fa-info-circle me-2" style="color: #2a5cff;"></i>Información adicional</h4>
+                    <textarea name="additional_info" class="form-control mt-2" rows="5" placeholder="Proporcione información adicional como preferencias de ejercicios, equipo disponible, tiempo que tienes para entrenar, partes del cuerpo que quieres enfocarte, etc."></textarea>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-robot me-2"></i> Nuestra IA utilizará la información de su perfil de salud junto con los detalles proporcionados aquí para crear una rutina personalizada y segura.
+                </div>
+                
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-magic me-2"></i>Generar Mi Rutina Personalizada
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectRoutineType(event, type) {
+        // Quitar la clase 'selected' de todas las tarjetas
+        document.querySelectorAll('.routine-type-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+        
+        // Añadir la clase 'selected' a la tarjeta seleccionada
+        event.currentTarget.classList.add('selected');
+        
+        // Actualizar el valor del campo oculto
+        document.getElementById('selectedRoutineType').value = type;
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,111 @@
+<!-- templates/my_routines.html -->
+{% extends 'layout.html' %}
+
+{% block additional_styles %}
+<style>
+    .routine-card {
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+    }
+    .routine-card:hover {
+        transform: translateY(-5px);
+    }
+    .page-header {
+        background-color: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .ai-badge {
+        background-color: #2a5cff;
+        color: white;
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 0.8rem;
+        margin-left: 10px;
+    }
+    .routine-type-badge {
+        background-color: rgba(42, 92, 255, 0.1);
+        color: #2a5cff;
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 0.85rem;
+    }
+    .date-badge {
+        color: #6c757d;
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container px-4 py-5 px-md-5">
+    <div class="page-header d-flex align-items-center">
+        <div>
+            <h2 class="mb-0">
+                Mis Rutinas Personalizadas
+                <span class="ai-badge">IA</span>
+            </h2>
+            <p class="text-muted mt-2 mb-0">Historial de todas tus rutinas generadas con inteligencia artificial</p>
+        </div>
+        <div class="ms-auto">
+            <a href="{{ url_for('generate_routine') }}" class="btn btn-primary me-2">
+                <i class="fas fa-plus me-2"></i>Nueva rutina
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+                <i class="fas fa-arrow-left me-2"></i>Volver al panel
+            </a>
+        </div>
+    </div>
+    
+    {% if routines %}
+        <div class="row g-4">
+            {% for routine in routines %}
+                <div class="col-md-6">
+                    <div class="card bg-glass routine-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="routine-type-badge">{{ routine.routine_type }}</span>
+                                <span class="date-badge">
+                                    <i class="far fa-calendar-alt me-1"></i>
+                                    {{ routine.created_at.strftime('%d/%m/%Y') }}
+                                </span>
+                            </div>
+                            
+                            <h5 class="card-title">Rutina de {{ routine.routine_type }}</h5>
+                            
+                            <p class="card-text text-muted">
+                                {{ routine.additional_info|truncate(100) }}
+                            </p>
+                            
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <a href="{{ url_for('view_routine', routine_id=routine.id) }}" class="btn btn-primary">
+                                    <i class="fas fa-eye me-2"></i>Ver rutina completa
+                                </a>
+                                <form action="{{ url_for('eliminar_rutina', routine_id=routine.id) }}" method="post" onsubmit="return confirm('¿Estás seguro de que quieres eliminar esta rutina?');">
+                                    <button type="submit" class="btn btn-danger">
+                                        <i class="fas fa-trash-alt me-2"></i>Eliminar rutina
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card bg-glass">
+            <div class="card-body p-5 text-center">
+                <i class="fas fa-dumbbell fa-3x mb-3" style="color: #2a5cff;"></i>
+                <h4>Aún no tienes rutinas personalizadas</h4>
+                <p class="text-muted">¡Genera tu primera rutina personalizada con IA ahora!</p>
+                <a href="{{ url_for('generate_routine') }}" class="btn btn-primary mt-2">
+                    <i class="fas fa-magic me-2"></i>Crear mi primera rutina
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

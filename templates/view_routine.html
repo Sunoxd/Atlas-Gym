@@ -1,0 +1,133 @@
+{% extends 'layout.html' %}
+
+{% block additional_styles %}
+<style>
+    .routine-card {
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+    }
+    .page-header {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+    .ai-badge {
+        background-color: #2a5cff;
+        color: white;
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 0.8rem;
+        margin-left: 10px;
+    }
+    .routine-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    .day-card {
+        background-color: #ffffff;
+        border-radius: 12px;
+        border-left: 5px solid #2a5cff;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        transition: transform 0.2s ease;
+    }
+    .day-card:hover {
+        transform: translateY(-4px);
+    }
+    .day-title {
+        color: #2a5cff;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+    }
+    .day-title i {
+        margin-right: 8px;
+    }
+    .exercise-list {
+        white-space: pre-line;
+        line-height: 1.6;
+        font-size: 0.95rem;
+        color: #333;
+    }
+    .action-btn {
+        transition: all 0.2s;
+    }
+    .action-btn:hover {
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container px-4 py-5 px-md-5">
+    <div class="page-header d-flex align-items-center">
+        <div>
+            <h2 class="mb-0">
+                Tu Rutina Personalizada
+                <span class="ai-badge">IA</span>
+            </h2>
+            <p class="text-muted mt-2 mb-0">
+                Tipo: <span class="fw-bold">{{ routine.routine_type }}</span> • 
+                Generada el: <span class="fw-bold">{{ routine.created_at.strftime('%d/%m/%Y') }}</span>
+            </p>
+        </div>
+        <div class="ms-auto">
+            <a href="{{ url_for('my_routines') }}" class="btn btn-outline-primary me-2">
+                <i class="fas fa-list me-2"></i>Mis rutinas
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-home me-2"></i>Panel
+            </a>
+        </div>
+    </div>
+
+    <div class="card bg-glass routine-card">
+        <div class="card-body p-4">
+            <div class="mb-4">
+                <h4 class="mb-3"><i class="fas fa-info-circle me-2" style="color: #2a5cff;"></i>Información adicional proporcionada</h4>
+                <div class="card bg-light p-3">
+                    <p class="mb-0">{{ routine.additional_info }}</p>
+                </div>
+            </div>
+
+            <h4 class="mb-3"><i class="fas fa-dumbbell me-2" style="color: #2a5cff;"></i>Tu rutina</h4>
+            <hr>
+
+            <div class="routine-content">
+                {% set days = routine.generated_routine.replace('###', '|||').split('|||') %}
+                {% for day in days %}
+                    {% if day.strip() %}
+                        {% set lines = day.strip().split('\n', 1) %}
+                        <div class="day-card">
+                            <div class="day-title">
+                                <i class="fas fa-calendar-day"></i> {{ lines[0] }}
+                            </div>
+                            <div class="exercise-list">
+                                {{ lines[1] if lines|length > 1 else '' }}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="mt-5 d-flex justify-content-between">
+                <a href="{{ url_for('generate_routine') }}" class="btn btn-outline-primary action-btn">
+                    <i class="fas fa-sync-alt me-2"></i>Generar nueva rutina
+                </a>
+
+                <div>
+                    <button onclick="window.print()" class="btn btn-outline-secondary action-btn me-2">
+                        <i class="fas fa-print me-2"></i>Imprimir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

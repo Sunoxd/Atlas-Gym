@@ -1,0 +1,296 @@
+:root{
+  --primary: #2a5cff;
+  --primary-dark: #1609cf;
+  --bg-hue: 218;
+}
+
+.background-radial-gradient {
+  background-color: hsl(var(--bg-hue), 41%, 15%);
+  background-image: radial-gradient(650px circle at 0% 0%,
+      hsl(var(--bg-hue), 41%, 35%) 15%,
+      hsl(var(--bg-hue), 41%, 30%) 35%,
+      hsl(var(--bg-hue), 41%, 20%) 75%,
+      hsl(var(--bg-hue), 41%, 19%) 80%,
+      transparent 100%),
+    radial-gradient(1250px circle at 100% 100%,
+      hsl(var(--bg-hue), 41%, 45%) 15%,
+      hsl(var(--bg-hue), 41%, 30%) 35%,
+      hsl(var(--bg-hue), 41%, 20%) 75%,
+      hsl(var(--bg-hue), 41%, 19%) 80%,
+      transparent 100%);
+  min-height: 100vh;
+}
+
+#radius-shape-1 {
+  height: 220px;
+  width: 220px;
+  top: -60px;
+  left: -130px;
+  background: radial-gradient(#02006b, #1f57ff);
+  overflow: hidden;
+}
+
+#radius-shape-2 {
+  border-radius: 38% 62% 63% 37% / 70% 33% 67% 30%;
+  bottom: -60px;
+  right: -110px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(#02006b, #1f57ff);
+  overflow: hidden;
+}
+
+.bg-glass {
+  background-color: hsla(0, 0%, 100%, 0.9) !important;
+  backdrop-filter: saturate(200%) blur(25px);
+}
+
+.form-label {
+  font-weight: 600;
+  margin-left: 5px;
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+.form-control {
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.social-btn {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #495057;
+  background-color: #f8f9fa;
+  transition: all 0.3s;
+  margin: 0 5px;
+}
+
+.social-btn:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.alert {
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Layout principal con sidebar */
+.app-shell{
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar{
+  width: 260px;
+  padding: 18px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: rgba(9, 12, 30, 0.45);
+  backdrop-filter: blur(14px);
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-top{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sidebar-logo{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-logo-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidebar-user{
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.sidebar-user-name{
+  color: rgba(255,255,255,0.95);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.sidebar-user-role{
+  color: rgba(255,255,255,0.7);
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.sidebar-nav{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-link{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.sidebar-link:hover{
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.10);
+  transform: translateY(-1px);
+}
+
+.sidebar-link.active{
+  background: rgba(42,92,255,0.18);
+  border-color: rgba(42,92,255,0.35);
+  color: white;
+}
+
+.sidebar-bottom{
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-link-danger{
+  color: rgba(255,255,255,0.92);
+}
+
+.app-content{
+  flex: 1;
+  min-width: 0;
+}
+
+.app-main{
+  padding: 8px 0 48px 0;
+}
+
+/* Componentes para páginas */
+.app-page-header{
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: 0 0 22px 0;
+}
+
+/* Gauge circular (dashboard) */
+.health-gauge{
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.health-gauge svg{
+  overflow: visible;
+  width: 140px;
+  height: 140px;
+  transform: rotate(-90deg);
+}
+
+.health-gauge .gauge-bg{
+  stroke: rgba(255,255,255,0.25);
+  stroke-width: 10;
+  fill: none;
+}
+
+.health-gauge .gauge-fg{
+  stroke: var(--primary);
+  stroke-width: 10;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.health-gauge-center{
+  margin-top: -120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.health-gauge-number{
+  color: rgba(255,255,255,0.95);
+  font-weight: 800;
+  font-size: 2.0rem;
+  line-height: 1;
+}
+
+.health-gauge-sub{
+  color: rgba(255,255,255,0.75);
+  font-size: 0.85rem;
+}
+
+/* Chart container */
+.spark-card{
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 14px;
+}
+
+.routine-type-card {
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.routine-type-card.selected {
+  border-color: var(--primary);
+  background-color: rgba(42, 92, 255, 0.05);
+}
+
+.routine-type-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 992px){
+  .sidebar{
+    width: 210px;
+    padding: 14px 10px;
+  }
+  .sidebar-link span{
+    display: none;
+  }
+}
+

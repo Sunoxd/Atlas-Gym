@@ -1,0 +1,80 @@
+<!-- templates/health_profile.html -->
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="container-fluid px-4 py-5 px-md-5">
+    <div class="app-page-header d-flex align-items-center">
+        <div>
+            <h2 class="mb-0">
+                Perfil de Salud
+                <span class="badge ms-2" style="background: rgba(42,92,255,0.18); color: var(--primary);">IA</span>
+            </h2>
+            <p class="text-muted mt-2 mb-0">Complete su información para recibir rutinas personalizadas más precisas y seguras.</p>
+        </div>
+        <div class="ms-auto">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">
+                <i class="fas fa-arrow-left me-2"></i>Volver al panel
+            </a>
+        </div>
+    </div>
+    
+    <div class="card bg-glass" style="border-radius:16px;">
+        <div class="card-body p-4">
+            <form action="{{ url_for('health_profile') }}" method="POST">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="age" class="form-label">Edad</label>
+                            <input type="number" name="age" class="form-control" value="{{ profile.age if profile else '' }}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="height" class="form-label">Altura (cm)</label>
+                            <input type="number" step="0.01" name="height" class="form-control" value="{{ profile.height if profile else '' }}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="weight" class="form-label">Peso (kg)</label>
+                            <input type="number" step="0.01" name="weight" class="form-control" value="{{ profile.weight if profile else '' }}" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="medical_conditions" class="form-label">Condiciones Médicas</label>
+                    <textarea name="medical_conditions" class="form-control" rows="3" placeholder="Diabetes, hipertensión, asma, etc.">{{ profile.medical_conditions if profile else '' }}</textarea>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="medications" class="form-label">Medicamentos</label>
+                    <textarea name="medications" class="form-control" rows="3" placeholder="Lista de medicamentos que toma actualmente">{{ profile.medications if profile else '' }}</textarea>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="injuries" class="form-label">Lesiones o Limitaciones Físicas</label>
+                    <textarea name="injuries" class="form-control" rows="3" placeholder="Lesiones anteriores, articulaciones débiles, problemas de espalda, etc.">{{ profile.injuries if profile else '' }}</textarea>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="fitness_goals" class="form-label">Objetivos de Fitness</label>
+                    <textarea name="fitness_goals" class="form-control" rows="3" placeholder="Pérdida de peso, ganancia muscular, resistencia, etc.">{{ profile.fitness_goals if profile else '' }}</textarea>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i> Esta información se utilizará para generar rutinas de ejercicio personalizadas y seguras con nuestra inteligencia artificial.
+                </div>
+                
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Guardar Perfil
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

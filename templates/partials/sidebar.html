@@ -1,0 +1,46 @@
+<aside class="sidebar">
+    <div class="sidebar-top">
+        <div class="sidebar-logo">
+            <img
+                src="{{ url_for('static', filename='Logo2.jpg') }}"
+                alt="Atlas Gym"
+                class="sidebar-logo-img"
+            >
+        </div>
+
+        {% if session.get('logged_in') %}
+        <div class="sidebar-user">
+            <div class="sidebar-user-name">{{ session.get('username') }}</div>
+            <div class="sidebar-user-role">{{ session.get('role') }}</div>
+        </div>
+        {% endif %}
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('dashboard') }}" class="sidebar-link">
+            <i class="fas fa-home me-2"></i>Dashboard
+        </a>
+        <a href="{{ url_for('my_routines') }}" class="sidebar-link">
+            <i class="fas fa-dumbbell me-2"></i>Rutinas
+        </a>
+        <a href="{{ url_for('progress') }}" class="sidebar-link">
+            <i class="fas fa-chart-line me-2"></i>Progreso
+        </a>
+        <a href="{{ url_for('my_payments') }}" class="sidebar-link">
+            <i class="fas fa-wallet me-2"></i>Pagos
+        </a>
+
+        {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link">
+            <i class="fas fa-lock me-2"></i>Panel Admin
+        </a>
+        {% endif %}
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}" class="sidebar-link sidebar-link-danger">
+            <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
+        </a>
+    </div>
+</aside>
+

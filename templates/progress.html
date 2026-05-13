@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="container-fluid px-4 py-5 px-md-5">
+    <div class="app-page-header d-flex justify-content-between align-items-start gap-3 flex-wrap">
+        <div>
+            <h2 class="mb-1"><i class="fas fa-chart-line me-2"></i>Progreso</h2>
+            <p class="text-muted mb-0">Registra y revisa tu evolución de entrenamiento.</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">
+            <i class="fas fa-arrow-left me-2"></i>Volver al panel
+        </a>
+    </div>
+
+    <!-- Formulario para agregar registro de progreso -->
+    <div class="card mb-4 bg-glass shadow-sm" style="border-radius:16px;">
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('progress') }}">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" class="form-control" name="measurement_date" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Peso (kg)</label>
+                        <input type="number" step="0.1" class="form-control" name="weight" placeholder="Ej. 70.5" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Sobrecarga (kg)</label>
+                        <input type="number" step="0.1" class="form-control" name="overload" placeholder="Ej. 2.5" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Ejercicio</label>
+                        <input type="text" class="form-control" name="exercise_name" placeholder="Ej. Sentadillas" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Repeticiones</label>
+                        <input type="number" class="form-control" name="repetitions" placeholder="Ej. 12">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Observaciones</label>
+                        <textarea class="form-control" name="notes" placeholder="Notas adicionales"></textarea>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary">Agregar Progreso</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de registros de progreso -->
+    <div class="card bg-glass shadow-sm" style="border-radius:16px;">
+        <div class="card-body">
+            <h5 class="card-title">Historial de Progreso</h5>
+            {% if progress_records %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Ejercicio</th>
+                                <th>Peso (kg)</th>
+                                <th>Sobrecarga (kg)</th>
+                                <th>Repeticiones</th>
+                                <th>Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in progress_records %}
+                            <tr>
+                                <td>{{ record.measurement_date.strftime('%d/%m/%Y') if record.measurement_date else '' }}</td>
+                                <td>{{ record.exercise_name }}</td>
+                                <td>{{ record.weight }}</td>
+                                <td>{{ record.overload }}</td>
+                                <td>{{ record.repetitions }}</td>
+                                <td>{{ record.notes }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-center">Aún no has agregado registros de progreso.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
